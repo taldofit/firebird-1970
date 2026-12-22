@@ -7,7 +7,7 @@
   var PUB=/[?&]ref\b/.test(location.search);
   if(PUB&&location.hash!=='#ref')history.replaceState(null,'',location.pathname+location.search+'#ref');
   var BASE='../';
-  var D=null,K=null,PRIV={},EXT={};
+  var D=null,K=null,PRIV={},EXT={},PDIR='p/';
   function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
   function sair(){try{sessionStorage.removeItem('fb-sessao')}catch(e){}location.replace(BASE)}
   async function abrir(p,senha){
@@ -16,7 +16,22 @@
     return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p.iv)},c,b64(p.ct))));
   }
   var BUL=false;
-  function marcarBul(){var f=function(){document.body.classList.add('bul');var h=location.hash;if(!/^#(serv|linha|ficha|ref)$/.test(h)){history.replaceState(null,'',location.pathname+'#serv');var a=document.querySelector('#tabs a[href="#serv"]');if(a)a.click()}};if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}
+  function renderFin(){var box=document.getElementById('finBox');if(!box||!D||!D.fin)return;var F=D.fin;
+    var R=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})},E=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var dd=function(d){return d.split('-').reverse().join('/')};
+    var dc=function(a){return a&&a.length?'<div class="dcs">'+a.map(function(x){return '<a href="data:,fb/'+x[0]+'" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>'+E(x[1])+'</a>'}).join('')+'</div>':''};
+    var C=F.contratos,tot=0,pg=0,ap=0;C.forEach(function(c){tot+=c.total;pg+=c.pago;ap+=c.apagar});
+    var pagos=F.pagamentos.reduce(function(a,p){return a+p.valor},0);
+    var nome={};C.forEach(function(c){nome[c.id]=c.nome});nome.comissao='Comissão Buligon';nome.aquisicao='Aquisição de peças';nome.outros='Serviços e fretes';
+    var card=function(c){var pp=c.total?Math.round(c.pago/c.total*100):0;return '<article class="fc"><h4>'+E(c.nome)+'</h4><small>'+E(c.quem)+' · '+E(c.ref)+'</small><div class="fc-n"><div><small>Total</small><b>'+R(c.total)+'</b></div><div><small>Pago</small><b>'+R(c.pago)+'</b></div><div><small>A pagar</small><b>'+R(c.apagar)+'</b></div></div><div class="fc-b"><span>Pago</span><i class="pg"><u style="width:'+pp+'%"></u></i><span>'+pp+'%</span>'+(c.medicao!=null?'<span>Medição</span><i><u style="width:'+c.medicao+'%"></u></i><span>'+c.medicao+'%</span>':'')+'</div>'+(c.obs?'<p>'+E(c.obs)+'</p>':'')+dc(c.docs)+'</article>'};
+    var g=function(k,t){var a=C.filter(function(c){return c.grupo===k});return a.length?'<div class="fn-g"><h3>'+t+'</h3><div class="fn-l">'+a.map(card).join('')+'</div></div>':''};
+    var P=F.pagamentos.slice().sort(function(a,b){return b.data.localeCompare(a.data)});
+    box.innerHTML='<div class="fn-k"><div><small>Total contratado</small><b>'+R(tot)+'</b><em>'+C.length+' contratos</em></div><div><small>Pago nos contratos</small><b>'+R(pg)+'</b><em>'+(tot?Math.round(pg/tot*100):0)+'% do contratado</em></div><div><small>A pagar</small><b>'+R(ap)+'</b><em>saldos dos contratos</em></div><div><small>Comissão Buligon (5%)</small><b>'+R(F.comissao.pago)+'</b><em>paga · prevista '+R(F.comissao.apagar)+'</em></div></div>'
+      +g('buligon','Contratos via Buligon · com comissão de 5%')+g('agv','AGV Custom · contrato direto, sem comissão')
+      +'<div class="fn-g"><h3>Pagamentos · '+P.length+'</h3><div class="fp">'+P.map(function(p){return '<div class="fp-r"><time>'+dd(p.data)+'</time><div><b>'+E(p.d)+'</b><small>'+E(nome[p.c]||'')+(p.fora?'<span class="tg">compra direta, fora da comissão</span>':'')+'</small></div><span class="v">'+R(p.valor)+'</span>'+dc(p.docs)+'</div>'}).join('')+'<div class="fp-t"><span>Total pago desde 13/10/2026</span><span>'+R(pagos)+'</span></div></div></div>';
+  }
+
+  function marcarBul(){var f=function(){document.body.classList.add('bul');renderFin();var h=location.hash;if(!/^#(serv|fin2|linha|ficha|ref)$/.test(h)){history.replaceState(null,'',location.pathname+'#serv');var a=document.querySelector('#tabs a[href="#serv"]');if(a)a.click()}};if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}
   var carregar=(async function(){
     if(PUB){
       var r=await fetch(BASE+'dados/publico.json',{cache:'no-cache'});var j=await r.json();
@@ -28,7 +43,7 @@
     var ordem=pf==='buligon'?['buligon','dono']:['dono','buligon'];D=null;
     for(var i=0;i<ordem.length&&!D;i++){var p=await (await fetch(BASE+'dados/'+ordem[i]+'.json',{cache:'no-cache'})).json();try{D=await abrir(p,s)}catch(e){}}
     if(!D){sair();throw 0}
-    if(D.perfil==='buligon'){BUL=true;D.desp=D.desp||[];D.ev=D.ev||[];D.ficha=D.ficha||[];D.serv=D.serv||[];EXT=D.ext||{};marcarBul();return D}
+    if(D.perfil==='buligon'){BUL=true;if(D.k2){K=await crypto.subtle.importKey('raw',b64(D.k2),'AES-GCM',false,['decrypt']);PDIR='b/';(D.priv2||[]).forEach(function(i){PRIV[i]=1})}D.desp=D.desp||[];D.ev=D.ev||[];D.ficha=D.ficha||[];D.serv=D.serv||[];EXT=D.ext||{};marcarBul();return D}
     if(D.perfil!=='dono'){sair();throw 0}
     EXT=D.ext||{};(D.priv||[]).forEach(function(i){PRIV[i]=1});
     K=await crypto.subtle.importKey('raw',b64(D.k),'AES-GCM',false,['decrypt']);
@@ -40,7 +55,7 @@
   function url(id){
     if(!PRIV[id])return Promise.resolve(BASE+'m/'+id+'.'+(EXT[id]||'jpg'));
     if(cache[id])return cache[id];
-    return cache[id]=fetch(BASE+'p/'+id+'.bin').then(function(r){return r.arrayBuffer()}).then(function(b){
+    return cache[id]=fetch(BASE+PDIR+id+'.bin').then(function(r){return r.arrayBuffer()}).then(function(b){
       b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12));
     }).then(function(d){var t={pdf:'application/pdf',jpg:'image/jpeg',png:'image/png',webp:'image/webp',mp4:'video/mp4'}[EXT[id]]||'';return URL.createObjectURL(new Blob([d],{type:t}))});
   }
