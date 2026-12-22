@@ -16,7 +16,7 @@
     return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p.iv)},c,b64(p.ct))));
   }
   var BUL=false;
-  function marcarBul(){var f=function(){document.body.classList.add('bul');var h=location.hash;if(!/^#(serv|ficha|ref)$/.test(h)){history.replaceState(null,'',location.pathname+'#serv');var a=document.querySelector('#tabs a[href="#serv"]');if(a)a.click()}};if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}
+  function marcarBul(){var f=function(){document.body.classList.add('bul');var h=location.hash;if(!/^#(serv|linha|ficha|ref)$/.test(h)){history.replaceState(null,'',location.pathname+'#serv');var a=document.querySelector('#tabs a[href="#serv"]');if(a)a.click()}};if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}
   var carregar=(async function(){
     if(PUB){
       var r=await fetch(BASE+'dados/publico.json',{cache:'no-cache'});var j=await r.json();
