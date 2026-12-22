@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Projeto Pontiac Firebird 1970</title>
+<meta name="description" content="Projeto de restauração do Pontiac Firebird 1970">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" type="image/webp" href="img/firebird.webp">
+<link rel="preload" as="image" href="img/frente.webp">
+<link rel="preload" as="font" type="font/woff2" href="img/saira-x.woff2" crossorigin>
+<style>
+  @font-face{font-family:Fogo;src:url(img/saira-x.woff2) format('woff2');font-display:swap}
+  :root{--fundo:#0b0b0d;--verm:#c8102e;--verm2:#e0233f;--tinta:#16161a;--mudo:#6b6b75;--linha:#e3e3e8;--campo:#f4f4f6}
+  *{box-sizing:border-box}[hidden]{display:none!important}
+  html,body{margin:0;min-height:100%;background:var(--fundo);color:#fff;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{background:radial-gradient(ellipse 90% 55% at 50% 30%,rgba(200,16,46,.28),transparent 70%),var(--fundo)}
+  main{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:32px 16px 0}
+  .col{width:min(440px,100%);margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .marcas{display:flex;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6));align-items:center;justify-content:center;gap:22px}
+  .marcas img{display:block;height:92px;width:auto}
+  .marcas .fb{height:108px}
+  .marcas span{width:1px;height:68px;background:rgba(255,255,255,.22)}
+  h1{margin:22px 0 0;width:100%;font:800 50px/1 Fogo,system-ui,sans-serif;text-transform:uppercase;display:flex;flex-direction:column;align-items:center}
+  h1 small{font:700 12px/1 system-ui,sans-serif;letter-spacing:.42em;margin-right:-.42em;color:#f3a3ae;margin-bottom:12px}
+  h1 .chama{position:relative;display:block;isolation:isolate}
+  h1 canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-66%);z-index:-1;pointer-events:none}
+  h1 .fogo{display:block;white-space:nowrap;letter-spacing:.02em;margin-right:-.02em;background:linear-gradient(180deg,#fff6c2 0%,#ffd23f 30%,#ff8a00 58%,#e5231b 82%,#9e0b1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,90,0,.45)) drop-shadow(0 2px 0 rgba(0,0,0,.6));transform:skewX(-10deg);padding:0 .12em}
+  h1 .ano{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px;font-size:.6em}
+  h1 .ano b{font-weight:800;letter-spacing:.5em;margin-right:-.5em;transform:skewX(-10deg)}
+  h1 .ano i{width:40px;height:2px;background:linear-gradient(90deg,transparent,#ff8a00)}
+  h1 .ano i+b+i{background:linear-gradient(90deg,#ff8a00,transparent)}
+  .carro{position:relative;margin:20px 0 -34px;width:min(420px,100%)}
+  .carro img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.7))}
+  .cartao{position:relative;width:100%;background:#fff;color:var(--tinta);border-radius:18px;padding:22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:14px}
+  .cartao h2{margin:0;font-size:15px;color:var(--tinta)}
+  .cartao p.dica{margin:-10px 0 0;font-size:13.5px;color:var(--mudo)}
+  .sen{position:relative}
+  input{width:100%;min-height:50px;border:1px solid var(--linha);border-radius:12px;background:var(--campo);padding:8px 48px;text-align:center;font:500 17px system-ui,sans-serif;color:var(--tinta)}
+  input:focus{outline:2px solid var(--verm);outline-offset:1px}
+  .olho{position:absolute;right:7px;top:7px;width:36px;height:36px;border:0;background:none;color:var(--mudo);border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .pri{min-height:48px;border:0;border-radius:12px;background:var(--tinta);color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
+  .pri:hover{background:#2b2b33}.pri:disabled{opacity:.6;cursor:wait}
+  .msg{margin:0;color:#b3261e;font-size:14px}.msg:empty{display:none}
+  .ou{display:flex;align-items:center;gap:10px;color:var(--mudo);font-size:13px}
+  .ou:before,.ou:after{content:"";flex:1;height:1px;background:var(--linha)}
+  .pub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:84px;padding:14px 16px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1d0a0c 0%,#3a0d12 55%,#5a1410 100%);box-shadow:0 0 0 1px rgba(255,138,0,.55),0 8px 24px rgba(229,35,27,.35);overflow:hidden;transition:transform .15s,box-shadow .15s}
+  .pub:before{content:"";position:absolute;inset:auto -20% -60% -20%;height:90%;background:radial-gradient(ellipse at 50% 100%,rgba(255,138,0,.45),transparent 70%);pointer-events:none}
+  .pub:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #ffb000,0 12px 30px rgba(229,35,27,.5)}
+  .pub b{position:relative;display:flex;align-items:center;gap:10px;font:800 21px/1.1 Fogo,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+  .pub b em{font-style:normal;display:inline-block;transform:skewX(-10deg)}
+  .pub>svg{position:absolute;right:18px;top:50%;margin-top:-11px;color:#ffb000;transition:transform .15s}.pub:hover>svg{transform:translateX(3px)}
+  .pub span{position:relative;font-size:13.5px;color:#ffd9b0}
+  .parc{margin:32px 0 0;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .parc small{font-size:12.5px;font-style:italic;color:#9a9aa5;letter-spacing:.04em}
+  .parc div{width:100%;display:flex;justify-content:center}
+  .parc img{display:block;width:min(320px,90%);height:auto}
+  footer{margin-top:auto;width:100%;padding:32px 0 16px;text-align:center;color:#8b8b95;font-size:12.5px}
+  #ok{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--fundo);text-align:center;padding:20px}
+  #ok b{font-size:22px}#ok button{margin-top:8px;padding:0 20px}
+  @media(max-width:480px){main{padding-top:24px}h1{font-size:30px}h1 .ano i{width:26px}.marcas img{height:72px}.marcas .fb{height:86px}.marcas span{height:54px}.carro{margin-bottom:-26px}.pub b{font-size:19px}}
+  @media(max-width:360px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="col">
+    <div class="marcas">
+      <img src="img/pontiac.webp" alt="Pontiac" width="120" height="114">
+      <span aria-hidden="true"></span>
+      <img class="fb" src="img/firebird.webp" alt="Firebird" width="160" height="155">
+    </div>
+    <h1><small>Projeto</small><span class="chama"><canvas id="chamas" aria-hidden="true"></canvas><span class="fogo" id="fogo">Pontiac Firebird</span></span><span class="ano"><i></i><b>1970</b><i></i></span></h1>
+    <div class="carro"><img src="img/frente.webp" alt="Firebird 1970 vermelho visto de frente" width="960" height="611" fetchpriority="high"></div>
+    <form class="cartao" id="f" autocomplete="on">
+      <a class="pub" href="painel/?ref" id="ref">
+        <b><em>Ver o projeto</em></b>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span>Referências de montagem</span>
+      </a>
+      <div class="ou">ou</div>
+      <h2>Área restrita</h2>
+      <p class="dica">Proprietário ou equipe da obra.</p>
+      <input type="text" name="username" value="firebird" autocomplete="username" hidden aria-hidden="true">
+      <div class="sen">
+        <input id="s" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha">
+        <button type="button" class="olho" id="olho" aria-label="Mostrar senha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <p class="msg" id="m" role="alert"></p>
+      <button class="pri" id="b" type="submit">Entrar</button>
+    </form>
+    <div class="parc"><small>Realização</small><div><img src="img/buligon.webp" alt="Buligon Estética Automotiva" width="700" height="112"></div></div>
+
+  </div>
+  <footer>Projeto de restauração do Pontiac Firebird 1970 · Igor Pires Fernandes</footer>
+</main>
+<div id="ok" hidden><b id="ok-t"></b><span id="ok-d"></span><button class="pri" id="sair" type="button">Sair</button></div>
+<script>
+(function(){
+  /* Cada perfil tem um pacote de dados cifrado (AES-GCM, chave derivada da senha por PBKDF2).
+     A senha digitada é testada contra os pacotes: o que abrir define o perfil. Nada fica legível sem a senha. */
+  var PERFIS=['dono','buligon'];
+  var $=function(id){return document.getElementById(id)};
+  function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+  function abrir(pacote,senha){
+    var enc=new TextEncoder();
+    return crypto.subtle.importKey('raw',enc.encode(senha),'PBKDF2',false,['deriveKey']).then(function(k){
+      return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(pacote.salt),iterations:pacote.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+    }).then(function(chave){
+      return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(pacote.iv)},chave,b64(pacote.ct));
+    }).then(function(buf){return JSON.parse(new TextDecoder().decode(buf))});
+  }
+  var cache={};
+  function pacote(p){return cache[p]||(cache[p]=fetch('dados/'+p+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}))}
+  function entrar(senha){
+    var i=0;
+    function prox(){
+      if(i>=PERFIS.length)return Promise.reject('senha');
+      var p=PERFIS[i++];
+      return pacote(p).then(function(pk){return abrir(pk,senha)}).catch(function(e){if(e===0)throw 'rede';return prox()});
+    }
+    return prox();
+  }
+  function mostrar(d){
+    $('ok-t').textContent=d.titulo;$('ok-d').textContent=d.descricao;$('ok').hidden=false;
+  }
+  $('f').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var s=$('s').value,b=$('b');if(!s)return;
+    b.disabled=true;b.textContent='Verificando…';$('m').textContent='';
+    entrar(s).then(function(d){
+      try{sessionStorage.setItem('fb-sessao',s)}catch(e){}
+      if(d.perfil==='dono'){location.href='painel/';return}
+      mostrar(d);
+    }).catch(function(e){
+      $('m').textContent=e==='rede'?(navigator.onLine?'Não foi possível carregar o painel. Tente de novo.':'Sem conexão com a internet.'):'Senha incorreta.';
+      $('s').select();
+    }).then(function(){b.disabled=false;b.textContent='Entrar'});
+  });
+  $('olho').onclick=function(){var s=$('s');s.type=s.type==='password'?'text':'password';s.focus()};
+  $('sair').onclick=function(){try{sessionStorage.removeItem('fb-sessao')}catch(e){}$('ok').hidden=true;$('s').value='';$('s').focus()};
+  /* continua logado enquanto a aba estiver aberta */
+  var sv=null;try{sv=sessionStorage.getItem('fb-sessao')}catch(e){}
+  if(sv)entrar(sv).then(function(d){if(d.perfil==='dono')location.replace('painel/');else mostrar(d)}).catch(function(){});
+})();
+</script>
+
+<script>
+/* chamas leves que nascem embaixo de cada letra do título e sobem por trás delas
+   (canvas atrás do texto, ~30 quadros/s, pausa fora da tela e respeita "reduzir movimento") */
+(function(){
+  var cv=document.getElementById('chamas'),el=document.getElementById('fogo');
+  if(!cv||!cv.getContext||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var ctx=cv.getContext('2d'),L=[],P=[],W,H,dpr,ativo=true,ult=0,alt=40,lw=0;
+  function montar(){
+    var r=el.getBoundingClientRect();lw=el.offsetWidth;dpr=Math.min(window.devicePixelRatio||1,2);
+    W=Math.ceil(r.width+120);H=Math.ceil(r.height*2.6);
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+    var c=cv.getBoundingClientRect(),t=el.firstChild,rg=document.createRange();L=[];
+    for(var i=0;i<t.length;i++){
+      if(/\s/.test(t.data[i]))continue;
+      rg.setStart(t,i);rg.setEnd(t,i+1);var q=rg.getBoundingClientRect();
+      L.push({x0:q.left-c.left,x1:q.right-c.left,y0:q.top-c.top,y1:q.bottom-c.top});
+    }
+    if(L.length){alt=L[0].y1-L[0].y0;L[0].ponta=-1;L[L.length-1].ponta=1}
+    P=[];
+  }
+  function nova(l,lado){
+    /* a base das letras fica um pouco acima do fundo da caixa do texto */
+    var fs=parseFloat(getComputedStyle(el).fontSize)||40,h=fs,k=fs/50,base=l.y1-(l.y1-l.y0)*.3,x,vx=(Math.random()-.5)*.35*k;
+    if(lado){x=lado<0?l.x0+h*.12+Math.random()*h*.18:l.x1-h*.12-Math.random()*h*.18;vx=lado*(.2+Math.random()*.3)*k}
+    else x=l.x0+h*.06+Math.random()*(l.x1-l.x0-h*.12);
+    P.push({x:x,y:base+Math.random()*4*k,vx:vx,vy:-(1.1+Math.random()*1.3)*k,v:0,m:18+Math.random()*18,r:((lado?4:3.2)+Math.random()*(lado?5:4))*k,s:Math.random()*6,w:.35*k});
+  }
+  function quadro(t){
+    if(!ativo)return;requestAnimationFrame(quadro);
+    if(t-ult<33)return;ult=t;
+    if(el.offsetWidth!==lw)montar();
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    for(var j=0;j<L.length;j++){
+      if(Math.random()<.85)nova(L[j],0);
+      if(L[j].ponta){nova(L[j],L[j].ponta);if(Math.random()<.6)nova(L[j],L[j].ponta)}
+    }
+    ctx.globalCompositeOperation='lighter';
+    for(var i=P.length-1;i>=0;i--){var q=P[i];q.v++;q.x+=q.vx+Math.sin(q.v*.25+q.s)*q.w;q.y+=q.vy;var f=q.v/q.m;if(f>=1){P.splice(i,1);continue}
+      var rr=q.r*(1-f*.7),a=(1-f)*(f<.12?f/.12:1)*.7,g=f<.35?'255,'+(225-f*300|0)+',70':'255,'+(110-f*80|0)+',20';
+      var gr=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,rr*2.2);gr.addColorStop(0,'rgba('+g+','+a+')');gr.addColorStop(1,'rgba('+g+',0)');
+      ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(q.x,q.y,rr*1.7,rr*2.8,0,0,6.283);ctx.fill()}
+    if(P.length>700)P.splice(0,P.length-700);
+  }
+  function iniciar(){montar();requestAnimationFrame(quadro)}
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(iniciar);
+  var tm;addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(montar,200)});
+  document.addEventListener('visibilitychange',function(){var v=!document.hidden;if(v&&!ativo){ativo=true;requestAnimationFrame(quadro)}else ativo=v});
+})();
+</script>
+</body>
+</html>
