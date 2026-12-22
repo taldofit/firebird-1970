@@ -195,7 +195,7 @@ body.pub .realiz img,body.bul .realiz img{display:block;width:min(380px,78vw);he
 .fic-d div{background:#151116;border:1px solid #ffffff0f;border-radius:14px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
 .fic-d i,.fx-h i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ffb000,#e5231b);box-shadow:0 0 16px rgba(255,90,0,.35);flex:none}
 .fic-d svg,.fx-h svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fic-d small.x{margin-top:-4px;font-size:12px;opacity:.8}.fic-d b{margin-top:6px;font:800 20px Fogo,Barlow,sans-serif;color:#ffb066;line-height:1.1}.fic-d small{font-size:12.5px;color:var(--mut)}
+.fic-d small .x{font-size:11px;opacity:.8;white-space:nowrap}.fic-d b{margin-top:6px;font:800 20px Fogo,Barlow,sans-serif;color:#ffb066;line-height:1.1}.fic-d small{font-size:12.5px;color:var(--mut)}
 .fx-h{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid #ffffff12}.fx-h h3{margin:0;font:800 17px Fogo,Barlow,sans-serif;letter-spacing:.02em}
 .fx .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid #ffffff0a}.fx .row:last-child{border-bottom:0}
 .fx dt{grid-column:1;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.fx dd{grid-column:1;margin:0;font-size:15px;line-height:1.45}.fx .lnk{grid-column:2;grid-row:1/3;align-self:center}
@@ -379,7 +379,7 @@ function renderFicha(){
  const f=k=>(S.ficha.find(x=>x.k===k)||{}).v||'',m=(k,r)=>((f(k).match(r)||[])[0]||'');
  const cil=parseFloat(m('Cilindrada',/\d+/)),lit=cil?(cil*0.016387).toFixed(1).replace('.',',')+' L':'',hp=m('Potência e torque',/\d+ HP/);
  const D=[['Motor',[hp,lit].filter(Boolean).join(' / '),'Potência / Cilindrada',cil?'('+cil+' pol³)':''],['Elétrica e ar-condicionado',/FT550/.test(f('Alimentação'))?'FT550':'','Injeção FuelTech'],['Transmissão',/autom/i.test(f('Câmbio'))?'Automático':'','Câmbio'],['Rodas e instrumentos',m('Rodas',/aro \d+/i).replace('aro','Aro'),'Rodas Snowflake'],['Coleção',m('Pontuação',/[\d,]+/)?m('Pontuação',/[\d,]+/)+' pts':'','Certificado de coleção']].filter(x=>x[1]);
- $('#ficD').innerHTML=D.map(([ic,v,l,x])=>`<div><i>${ficIc(ic)}</i><b>${esc(v)}</b><small>${esc(l)}</small>${x?`<small class="x">${esc(x)}</small>`:''}</div>`).join('');
+ $('#ficD').innerHTML=D.map(([ic,v,l,x])=>`<div><i>${ficIc(ic)}</i><b>${esc(v)}</b><small>${esc(l)}${x?` <span class="x">${esc(x)}</span>`:''}</small></div>`).join('');
  $('#fic').innerHTML=Object.keys(g).length?Object.entries(g).map(([n,its])=>`<div class="panel fx"><div class="fx-h"><i>${ficIc(n)}</i><h3>${esc(n)}</h3></div><dl>${its.map(([i,it])=>`<div class="row"><dt>${esc(it.k)}</dt><dd>${esc(it.v)}</dd><button class="lnk" data-f="${i}" aria-label="Editar ${esc(it.k)}">Editar</button></div>`).join('')}</dl></div>`).join(''):'<div class="empty">A ficha técnica aparece aqui.</div>';
  $('#grps').innerHTML=Object.keys(g).map(x=>`<option value="${esc(x)}">`).join('');
 }
