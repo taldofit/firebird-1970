@@ -59,6 +59,20 @@
   footer{margin-top:auto;width:100%;padding:32px 0 16px;text-align:center;color:#8b8b95;font-size:12.5px}
   #ok{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--fundo);text-align:center;padding:20px}
   #ok b{font-size:22px}#ok button{margin-top:8px;padding:0 20px}
+  /* computador: carro e título à esquerda, acesso à direita, tudo numa tela */
+  @media(min-width:1024px) and (min-height:560px){
+    main{padding:0 40px;justify-content:center}
+    .col{width:min(1160px,100%);display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"marcas cartao" "titulo cartao" "carro cartao" "parc cartao";column-gap:clamp(40px,6vw,96px);align-items:center;justify-items:center;margin:auto 0}
+    .marcas{grid-area:marcas}h1{grid-area:titulo;margin-top:14px}
+    .carro{grid-area:carro;margin:14px 0 0;width:min(500px,100%)}
+    .cartao{grid-area:cartao;align-self:center}
+    .parc{grid-area:parc;margin:18px 0 0}
+    .parc img{width:min(260px,90%)}
+    footer{margin-top:0;padding:16px 0 14px}
+    .marcas img{height:clamp(56px,9vh,92px)}.marcas .fb{height:clamp(66px,10.5vh,108px)}.marcas span{height:clamp(44px,7vh,68px)}
+    h1{font-size:clamp(38px,5.2vh,52px)}
+    .carro{width:min(500px,100%,calc((100vh - 400px) * 1.57))}
+  }
   @media(max-width:480px){main{padding-top:24px}h1{font-size:30px}h1 .ano i{width:26px}.marcas img{height:72px}.marcas .fb{height:86px}.marcas span{height:54px}.carro{margin-bottom:-26px}.pub b{font-size:19px}}
   @media(max-width:360px){h1{font-size:26px}}
 </style>
