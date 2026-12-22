@@ -47,6 +47,7 @@
     if(D.perfil!=='dono'){sair();throw 0}
     EXT=D.ext||{};(D.priv||[]).forEach(function(i){PRIV[i]=1});
     K=await crypto.subtle.importKey('raw',b64(D.k),'AES-GCM',false,['decrypt']);
+    if(document.body)renderFin();else document.addEventListener('DOMContentLoaded',renderFin);
     return D;
   })();
   carregar.then(function(){var t=function(){var st=document.getElementById('status');if(!st)return;if(/salvos/.test(st.textContent))st.textContent='Somente leitura · as atualizações são feitas pelo Claude.';else setTimeout(t,300)};t()},function(){});
