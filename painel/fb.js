@@ -15,6 +15,8 @@
     var c=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(p.salt),iterations:p.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
     return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p.iv)},c,b64(p.ct))));
   }
+  var BUL=false;
+  function marcarBul(){var f=function(){document.body.classList.add('bul');var h=location.hash;if(!/^#(serv|ficha|ref)$/.test(h)){history.replaceState(null,'',location.pathname+'#serv');var a=document.querySelector('#tabs a[href="#serv"]');if(a)a.click()}};if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}
   var carregar=(async function(){
     if(PUB){
       var r=await fetch(BASE+'dados/publico.json',{cache:'no-cache'});var j=await r.json();
@@ -22,8 +24,11 @@
     }
     var s=null;try{s=sessionStorage.getItem('fb-sessao')}catch(e){}
     if(!s){sair();throw 0}
-    var p=await (await fetch(BASE+'dados/dono.json',{cache:'no-cache'})).json();
-    try{D=await abrir(p,s)}catch(e){sair();throw 0}
+    var pf=null;try{pf=sessionStorage.getItem('fb-perfil')}catch(e){}
+    var ordem=pf==='buligon'?['buligon','dono']:['dono','buligon'];D=null;
+    for(var i=0;i<ordem.length&&!D;i++){var p=await (await fetch(BASE+'dados/'+ordem[i]+'.json',{cache:'no-cache'})).json();try{D=await abrir(p,s)}catch(e){}}
+    if(!D){sair();throw 0}
+    if(D.perfil==='buligon'){BUL=true;D.desp=D.desp||[];D.ev=D.ev||[];D.ficha=D.ficha||[];D.serv=D.serv||[];EXT=D.ext||{};marcarBul();return D}
     if(D.perfil!=='dono'){sair();throw 0}
     EXT=D.ext||{};(D.priv||[]).forEach(function(i){PRIV[i]=1});
     K=await crypto.subtle.importKey('raw',b64(D.k),'AES-GCM',false,['decrypt']);

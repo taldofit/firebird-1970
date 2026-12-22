@@ -130,9 +130,8 @@
     var s=$('s').value,b=$('b');if(!s)return;
     b.disabled=true;b.textContent='Verificando…';$('m').textContent='';
     entrar(s).then(function(d){
-      try{sessionStorage.setItem('fb-sessao',s)}catch(e){}
-      if(d.perfil==='dono'){location.href='painel/';return}
-      mostrar(d);
+      try{sessionStorage.setItem('fb-sessao',s);sessionStorage.setItem('fb-perfil',d.perfil)}catch(e){}
+      location.href='painel/';
     }).catch(function(e){
       $('m').textContent=e==='rede'?(navigator.onLine?'Não foi possível carregar o painel. Tente de novo.':'Sem conexão com a internet.'):'Senha incorreta.';
       $('s').select();
@@ -142,7 +141,7 @@
   $('sair').onclick=function(){try{sessionStorage.removeItem('fb-sessao')}catch(e){}$('ok').hidden=true;$('s').value='';$('s').focus()};
   /* continua logado enquanto a aba estiver aberta */
   var sv=null;try{sv=sessionStorage.getItem('fb-sessao')}catch(e){}
-  if(sv)entrar(sv).then(function(d){if(d.perfil==='dono')location.replace('painel/');else mostrar(d)}).catch(function(){});
+  if(sv)entrar(sv).then(function(d){try{sessionStorage.setItem('fb-perfil',d.perfil)}catch(e){}location.replace('painel/')}).catch(function(){});
 })();
 </script>
 
