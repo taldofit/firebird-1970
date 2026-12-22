@@ -18,7 +18,7 @@
   var carregar=(async function(){
     if(PUB){
       var r=await fetch(BASE+'dados/publico.json',{cache:'no-cache'});var j=await r.json();
-      EXT=j.ext||{};D={desp:[],ev:[],ficha:[],ref:j.ref};return D;
+      EXT=j.ext||{};D={desp:[],ev:[],ficha:[],ref:j.ref,serv:[]};return D;
     }
     var s=null;try{s=sessionStorage.getItem('fb-sessao')}catch(e){}
     if(!s){sair();throw 0}
@@ -53,7 +53,7 @@
   function snap(a){return{docs:a.map(function(x){return{id:x.id,data:function(){return x}}}),metadata:{fromCache:false}}}
   var db={
     collection:function(c){return{onSnapshot:function(f,err){carregar.then(function(d){f(snap(c==='despesas'?d.desp:c==='eventos'?d.ev:[]))},function(){err&&err()})},doc:function(){return{set:async function(){},delete:async function(){}}},add:async function(){}}},
-    doc:function(p){return{onSnapshot:function(f){carregar.then(function(d){var v=p.indexOf('referencia')>=0?d.ref:{items:d.ficha};f({exists:!!v,data:function(){return v},metadata:{fromCache:false}})})},set:async function(){}}}
+    doc:function(p){return{onSnapshot:function(f){carregar.then(function(d){var v=p.indexOf('referencia')>=0?d.ref:p.indexOf('servicos')>=0?(d.serv?{itens:d.serv}:null):{items:d.ficha};f({exists:!!v,data:function(){return v},metadata:{fromCache:false}})})},set:async function(){}}}
   };
   window.claude={use:async function(n){
     if(n==='db')return db;
